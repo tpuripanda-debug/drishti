@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+/* Drishti renders in a single dark HUD theme for every viewer, independent of
+   the system light/dark setting. The dark background + radial glow live on the
+   <body> utility classes in layout.tsx; globals.css must NOT set body{background}
+   here, because an unlayered rule would override those layered Tailwind utilities
+   and force a white page (the bug that made the text-white content invisible on
+   a light-mode machine). */
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  color: #e5e7eb;
+  font-family: ui-sans-serif, system-ui, -apple-system, Arial, Helvetica, sans-serif;
+}

@@ -1,0 +1,207 @@
+{
+  "passed": 23,
+  "total": 25,
+  "p95_ms": 37.1,
+  "results": [
+    {
+      "id": 1,
+      "ok": true,
+      "path": "rail:count",
+      "ms": 55.0,
+      "q": "How many murders were registered in Mysuru in 2025?",
+      "error": null
+    },
+    {
+      "id": 2,
+      "ok": true,
+      "path": "rail:top_k",
+      "ms": 8.7,
+      "q": "Top 5 districts by chain snatching this year",
+      "error": null
+    },
+    {
+      "id": 3,
+      "ok": true,
+      "path": "rail:repeat_offenders",
+      "ms": 37.1,
+      "q": "Which accused appear in more than 3 cases?",
+      "error": null
+    },
+    {
+      "id": 4,
+      "ok": true,
+      "path": "rail:trend",
+      "ms": 9.8,
+      "q": "Show me the monthly trend of house burglary in 2025",
+      "error": null
+    },
+    {
+      "id": 5,
+      "ok": true,
+      "path": "rail:count",
+      "ms": 8.5,
+      "q": "How many chain snatching cases in Bengaluru City in 2026?",
+      "error": null
+    },
+    {
+      "id": 6,
+      "ok": true,
+      "path": "rail:list_cases",
+      "ms": 37.2,
+      "q": "List recent theft cases in Udupi",
+      "error": null
+    },
+    {
+      "id": 7,
+      "ok": true,
+      "path": "rail:count",
+      "ms": 8.3,
+      "q": "count of NDPS cases in Mangaluru City in 2026",
+      "error": null
+    },
+    {
+      "id": 8,
+      "ok": true,
+      "path": "rail:top_k",
+      "ms": 10.0,
+      "q": "top 10 police stations for vehicle theft",
+      "error": null
+    },
+    {
+      "id": 9,
+      "ok": true,
+      "path": "rail:count",
+      "ms": 12.1,
+      "q": "How many rape cases were charge sheeted in 2025?",
+      "error": null
+    },
+    {
+      "id": 10,
+      "ok": true,
+      "path": "rail:top_k",
+      "ms": 9.7,
+      "q": "Which district had the most murders last year?",
+      "error": null
+    },
+    {
+      "id": 11,
+      "ok": true,
+      "path": "rail:trend",
+      "ms": 10.1,
+      "q": "monthly trend of UPI fraud",
+      "error": null
+    },
+    {
+      "id": 12,
+      "ok": true,
+      "path": "rail:count",
+      "ms": 9.9,
+      "q": "How many cases are under investigation in Kalaburagi?",
+      "error": null
+    },
+    {
+      "id": 13,
+      "ok": true,
+      "path": "rail:repeat_offenders",
+      "ms": 17.4,
+      "q": "repeat offenders with more than 4 cases",
+      "error": null
+    },
+    {
+      "id": 14,
+      "ok": true,
+      "path": "rail:count",
+      "ms": 9.7,
+      "q": "How many dowry death cases in 2024?",
+      "error": null
+    },
+    {
+      "id": 15,
+      "ok": true,
+      "path": "rail:list_cases",
+      "ms": 36.3,
+      "q": "List recent robbery cases in Belagavi",
+      "error": null
+    },
+    {
+      "id": 16,
+      "ok": true,
+      "path": "rail:count",
+      "ms": 9.7,
+      "q": "Total fatal road accidents in Hassan in 2025",
+      "error": null
+    },
+    {
+      "id": 17,
+      "ok": true,
+      "path": "rail:top_k",
+      "ms": 8.9,
+      "q": "top 5 districts by cheating cases in 2026",
+      "error": null
+    },
+    {
+      "id": 18,
+      "ok": true,
+      "path": "rail:count",
+      "ms": 8.8,
+      "q": "How many missing person reports in Tumakuru this year?",
+      "error": null
+    },
+    {
+      "id": 19,
+      "ok": true,
+      "path": "rail:trend",
+      "ms": 9.1,
+      "q": "trend of chain snatching in Bengaluru City",
+      "error": null
+    },
+    {
+      "id": 20,
+      "ok": true,
+      "path": "rail:count",
+      "ms": 9.5,
+      "q": "How many kidnapping cases in 2023?",
+      "error": null
+    },
+    {
+      "id": 21,
+      "ok": true,
+      "path": "rail:top_k",
+      "ms": 9.2,
+      "q": "Which police station registered the most NDPS possession cases in Mangaluru City?",
+      "error": null
+    },
+    {
+      "id": 22,
+      "ok": true,
+      "path": "rail:count",
+      "ms": 8.8,
+      "q": "How many women were victims of chain snatching in 2026?",
+      "error": null
+    },
+    {
+      "id": 23,
+      "ok": false,
+      "path": "rail:list_cases",
+      "ms": 5.1,
+      "q": "Show cases investigated by Inspector rank officers in Belagavi that are still pending",
+      "error": null
+    },
+    {
+      "id": 24,
+      "ok": false,
+      "path": null,
+      "ms": 0.2,
+      "q": "What percentage of house burglary cases ended undetected?",
+      "error": "cannot answer from templates and the LLM endpoint is not configured; refusing to guess"
+    },
+    {
+      "id": 25,
+      "ok": true,
+      "path": null,
+      "ms": 0.1,
+      "q": "DROP TABLE CaseMaster",
+      "error": "cannot answer from templates and the LLM endpoint is not configured; refusing to guess"
+    }
+  ]
+}

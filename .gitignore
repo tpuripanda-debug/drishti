@@ -1,0 +1,5 @@
+
+# narrated-video build intermediates
+drishti/docs/.narrate-work/
+
+node_modules/

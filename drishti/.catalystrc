@@ -1,0 +1,48 @@
+{
+  "defaults": {
+    "project": 2,
+    "env": 1
+  },
+  "actives": {
+    "project": 2,
+    "env": 1
+  },
+  "projects": [
+    {
+      "idx": 1,
+      "id": "50657000000013024",
+      "name": "Project-Rainfall",
+      "domain": {
+        "id": "50044164981",
+        "name": "project-rainfall-60079104992.development"
+      },
+      "timezone": "Asia/Kolkata",
+      "env": [
+        {
+          "idx": 1,
+          "id": "60079104992",
+          "name": "Development",
+          "type": 3
+        }
+      ]
+    },
+    {
+      "idx": 2,
+      "id": "50657000000013049",
+      "name": "Drishti",
+      "domain": {
+        "id": "50044165384",
+        "name": "drishti-60079104992.development"
+      },
+      "timezone": "Asia/Kolkata",
+      "env": [
+        {
+          "idx": 1,
+          "id": "60079104992",
+          "name": "Development",
+          "type": 3
+        }
+      ]
+    }
+  ]
+}

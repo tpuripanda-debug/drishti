@@ -1,0 +1,50 @@
+# Drishti synthetic data generator config. Single source of truth for volumes + planted patterns.
+run_id: seed-v1
+seed: 24082026
+output_dir: ../data
+date_start: 2023-01-01
+date_end: 2026-07-15
+
+volumes:
+  cases: 50000
+  employees_per_station: 12
+  repeat_offender_pool: 40      # accused with 3-8 cases each
+  person_pool: 30000            # unique synthetic persons for names
+
+# ---- planted ground truth (analytics must rediscover these; verify_datagen.py checks) ----
+planted:
+  hotspots:
+    - id: hs_snatching_blr
+      district_id: 4401
+      station_serials: [3, 4]          # Market PS + North PS
+      crime_subhead: 302               # chain snatching
+      window: [2025-01-01, 2026-06-30]
+      hour_band: [18, 22]
+      multiplier: 3.0
+    - id: hs_ndps_mlr
+      district_id: 4404
+      station_serials: [20]            # Port Area station (serial 20 = special)
+      crime_subhead: 601
+      window: [2026-01-01, 2026-03-31]
+      hour_band: [0, 23]
+      multiplier: 4.0
+    - id: hs_vehicle_bgv
+      district_id: 4405
+      station_serials: [2, 9]
+      crime_subhead: 306
+      window: [2025-06-01, 2026-06-30]
+      hour_band: [22, 6]
+      multiplier: 2.5
+  offender_ring:
+    id: ring_burglary_south
+    size: 12
+    kingpin_cases: 10
+    total_cases: 18
+    crime_subhead: 305
+    districts: [4401, 4403, 4417]      # Bengaluru, Mysuru, Mandya
+    window: [2024-06-01, 2026-05-31]
+  seasonal:
+    id: burglary_festival_wave
+    crime_subhead: 305
+    months: [10, 11, 12]
+    multiplier: 1.8

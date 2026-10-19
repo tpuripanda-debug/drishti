@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DRISHTI · Karnataka State Police Crime Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --bg:#e6e9f0;
+    --navy:#16305c; --navy2:#1f4076; --saffron:#e07b1a; --gold:#c99700; --red:#c0392b;
+    --blue:#2563eb; --teal:#0e9488; --violet:#7c3aed; --amber:#b45309; --green:#0f9d58;
+    --ink:#152238; --ink2:#3b475c; --muted:#64708a; --faint:#94a0b8;
+    --card:rgba(255,255,255,0.55); --card-brd:rgba(255,255,255,0.75);
+    --shadow:0 12px 34px rgba(22,48,92,0.13), 0 2px 6px rgba(22,48,92,0.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);
+    background-image:
+      radial-gradient(60vw 50vh at 12% -8%, rgba(37,99,235,0.14), transparent 60%),
+      radial-gradient(50vw 45vh at 100% 0%, rgba(224,123,26,0.12), transparent 55%),
+      radial-gradient(55vw 55vh at 85% 110%, rgba(14,148,136,0.12), transparent 60%);
+    background-attachment:fixed;min-height:100vh;overflow-x:hidden}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .exo{font-family:'Exo 2',sans-serif;letter-spacing:.01em}
+  ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:rgba(22,48,92,0.22);border-radius:8px}
+  .card{background:var(--card);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);
+    border:1px solid var(--card-brd);border-radius:22px;box-shadow:var(--shadow)}
+  .tint{position:relative;overflow:hidden}
+  .tint::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.55;background:linear-gradient(135deg,var(--tc,transparent),transparent 70%);pointer-events:none}
+  .tint>*{position:relative}
+  button{font-family:inherit}
+
+  header.top{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:22px;padding:11px 26px;
+    background:rgba(255,255,255,0.62);backdrop-filter:blur(22px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,0.7);box-shadow:0 6px 22px rgba(22,48,92,0.08)}
+  .brand{display:flex;align-items:center;gap:13px}
+  .emblem{height:46px;width:auto;display:block;flex-shrink:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+  .brand .t1{font-size:9.5px;letter-spacing:.16em;color:var(--muted);font-weight:600;text-transform:uppercase}
+  .brand .t2{font-family:'Exo 2';font-size:22px;font-weight:800;color:var(--navy);letter-spacing:.02em;line-height:1}
+  .brand .t2 .kn{color:var(--saffron)}
+  nav.topnav{display:flex;gap:6px;margin-left:8px}
+  .navbtn{display:flex;align-items:center;gap:8px;padding:9px 16px;border:none;border-radius:13px;background:transparent;color:var(--ink2);font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
+  .navbtn svg{width:17px;height:17px}
+  .navbtn:hover{background:rgba(255,255,255,0.6)}
+  .navbtn.active{background:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(22,48,92,0.28)}
+  .top-right{margin-left:auto;display:flex;align-items:center;gap:12px;position:relative}
+  .role-sel{display:flex;align-items:center;gap:9px;padding:7px 13px;border-radius:12px;background:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.8);font-size:12px;font-weight:600;color:var(--ink2);cursor:pointer}
+  .role-sel .av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700}
+  .secure{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:600;color:var(--green)}
+  .secure .d{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 7px var(--green)}
+  .role-menu{position:absolute;top:46px;right:0;width:260px;padding:8px;display:none;z-index:70}
+  .role-menu.on{display:block}
+  .role-opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink)}
+  .role-opt:hover{background:rgba(255,255,255,0.7)}
+  .role-opt small{display:block;color:var(--muted);font-size:11px;font-weight:400}
+  .role-opt .av{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700;flex-shrink:0}
+
+  /* collapsible hover sidebar */
+  .shell{display:grid;grid-template-columns:60px 1fr;gap:16px;padding:20px 26px 40px;max-width:1680px;margin:0 auto}
+  /* Expanding on hover must change WIDTH ONLY. If padding or the header's display
+     changes too, every item shifts vertically the moment the pointer arrives and the
+     user clicks a different row than the one they aimed at. */
+  aside.side{align-self:start;position:sticky;top:82px;width:60px;overflow:hidden;transition:width .25s cubic-bezier(.4,0,.2,1),box-shadow .25s;z-index:45;padding:12px 10px}
+  aside.side:hover{width:246px;box-shadow:0 20px 50px rgba(22,48,92,0.22)}
+  body.chat-open aside.side{opacity:.35;pointer-events:none}
+  .side-h{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:2px 6px 10px;white-space:nowrap;visibility:hidden}
+  aside.side:hover .side-h{visibility:visible}
+  .side-item{display:flex;align-items:center;justify-content:center;gap:13px;padding:11px;border-radius:13px;cursor:pointer;font-size:13px;font-weight:500;color:var(--ink2);transition:.14s;margin-bottom:4px;white-space:nowrap}
+  aside.side:hover .side-item{justify-content:flex-start}
+  .side-item svg{width:19px;height:19px;color:var(--muted);flex-shrink:0}
+  .side-item .lbl{display:none}
+  aside.side:hover .side-item .lbl{display:inline}
+  .side-item:hover{background:rgba(255,255,255,0.55)}
+  .side-item.active{background:rgba(255,255,255,0.85);color:var(--navy);font-weight:600;box-shadow:0 3px 10px rgba(22,48,92,0.08)}
+  .side-item.active svg{color:var(--saffron)}
+  main{min-width:0}
+  .view{display:none}.view.on{display:block}
+
+  .hero{padding:28px 32px;margin-bottom:22px;--tc:rgba(37,99,235,0.14)}
+  .hero .greet{font-family:'Exo 2';font-size:26px;font-weight:700;color:var(--navy);margin:0 0 4px}
+  .hero .sub{font-size:13px;color:var(--muted);margin:0 0 20px}
+  .askwrap{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.82);border:1px solid rgba(255,255,255,0.9);border-radius:18px;padding:8px 8px 8px 20px;box-shadow:inset 0 1px 3px rgba(22,48,92,0.05),0 6px 18px rgba(22,48,92,0.08)}
+  .askwrap input{flex:1;border:none;background:transparent;outline:none;font-size:15px;color:var(--ink);padding:10px 0}
+  .askwrap input::placeholder{color:var(--faint)}
+  .mic{width:44px;height:44px;border-radius:13px;border:none;background:rgba(224,123,26,0.12);color:var(--saffron);display:grid;place-items:center;cursor:pointer;transition:.15s}
+  .mic:hover{background:rgba(224,123,26,0.2)}.mic svg{width:20px;height:20px}.mic.live{background:var(--saffron);color:#fff}
+  .orb{width:12px;height:12px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}70%{box-shadow:0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+  .go{padding:0 24px;height:44px;border:none;border-radius:13px;background:var(--navy);color:#fff;font-weight:700;font-size:13px;cursor:pointer;letter-spacing:.03em}
+  .go:hover{background:var(--navy2)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+  .chip{padding:8px 14px;border:1px solid rgba(255,255,255,0.8);border-radius:11px;background:rgba(255,255,255,0.5);color:var(--ink2);font-size:12.5px;cursor:pointer}
+  .chip:hover{background:#fff;color:var(--navy)}
+
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:22px}
+  .tile{padding:18px 20px;display:flex;flex-direction:column;gap:6px;cursor:pointer;transition:transform .18s,box-shadow .18s}
+  .tile:hover,.ins:hover,.mini:hover{transform:scale(1.025);box-shadow:0 18px 44px rgba(22,48,92,0.17)}
+  .tile .tl{font-size:11px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+  .tile .tn{font-family:'Exo 2';font-size:29px;font-weight:700;color:var(--ink);line-height:1}
+  .tile .td{font-size:11px;color:var(--faint)}
+  .tile .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;margin-bottom:2px}.tile .ic svg{width:17px;height:17px}
+
+  .sect-h{display:flex;align-items:center;gap:9px;font-family:'Exo 2';font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--navy);margin:4px 2px 14px}
+  .sect-h .badge{font-size:9.5px;font-weight:700;letter-spacing:.08em;color:var(--saffron);background:rgba(224,123,26,0.12);padding:4px 9px;border-radius:8px}
+  .insights{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:22px}
+  .ins{padding:20px 22px;cursor:pointer;transition:transform .18s,box-shadow .18s}
+  .ins .k{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+  .ins .k .dot{width:7px;height:7px;border-radius:50%}
+  .ins .h{font-size:16px;font-weight:700;color:var(--ink);margin:0 0 7px;line-height:1.3}
+  .ins .p{font-size:12.5px;color:var(--ink2);line-height:1.55;margin:0}
+  .ins .foot{margin-top:14px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted)}
+  .ins .conf{font-weight:700}
+  .spark{display:flex;align-items:flex-end;gap:3px;height:34px;margin-top:12px}
+  .spark i{flex:1;border-radius:2px 2px 0 0;background:linear-gradient(180deg,currentColor,transparent);opacity:.55}
+  .foot-note{text-align:center;font-size:11px;color:var(--faint);margin-top:8px}
+
+  .grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+  .grid2b{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .panel{padding:22px 24px;margin-bottom:18px}
+  .ph{display:flex;align-items:center;gap:9px;font-family:'Exo 2';font-size:13.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--navy);margin:0 0 4px}
+  .ph svg{width:16px;height:16px;color:var(--saffron)}
+  .psub{font-size:11.5px;color:var(--muted);margin:0 0 16px}
+  /* charts scale on width and derive their own height, so they never letterbox
+     inside a card that is wider than the viewBox */
+  .barsvg{width:100%;height:auto;display:block}
+  table.data{width:100%;border-collapse:collapse}
+  table.data th{text-align:left;font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:7px 10px;border-bottom:1px solid rgba(22,48,92,0.1)}
+  table.data td{font-size:12.5px;color:var(--ink2);padding:8px 10px;border-bottom:1px solid rgba(22,48,92,0.06)}
+  table.data tr{cursor:pointer}table.data tbody tr:hover{background:rgba(37,99,235,0.05)}
+  .meter{height:7px;border-radius:100px;background:rgba(22,48,92,0.1)}
+  .meter i{display:block;height:100%;border-radius:100px}
+  .kpi{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:6px}
+  .kpi .v{font-family:'Exo 2';font-size:22px;font-weight:700;color:var(--ink)}
+  .kpi .l{font-size:11px;color:var(--muted)}
+  .donut-legend div{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2);margin:6px 0}
+  .donut-legend .sw{width:11px;height:11px;border-radius:3px}
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px}
+  .stat-pill{padding:6px 12px;border-radius:10px;background:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.8);font-size:11.5px;color:var(--ink2);font-weight:500}
+  .mini{padding:16px 18px;cursor:pointer;transition:transform .18s,box-shadow .18s}
+  .lbltop{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin-bottom:8px}
+
+  /* interactive chart builder */
+  .selrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .sel{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.9);border-radius:11px;padding:6px 8px 6px 12px}
+  .sel label{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+  .sel select{border:none;background:transparent;font-family:inherit;font-size:12.5px;color:var(--navy);font-weight:600;outline:none;cursor:pointer}
+  .metric-toggle{display:flex;gap:8px}
+  .mt{padding:6px 12px;border-radius:10px;font-size:11.5px;font-weight:600;cursor:pointer;border:1px solid transparent}
+  .linechart{width:100%;height:auto;display:block}
+
+  #netwrap{display:grid;grid-template-columns:1fr 322px;gap:18px;position:relative}
+  #netsvg{width:100%;height:560px;display:block;cursor:grab}
+  #netsvg circle{transition:r .12s}
+  .legend{position:absolute;top:16px;left:16px;display:flex;flex-direction:column;gap:6px;font-size:11px}
+  .legend div{display:flex;align-items:center;gap:7px;color:var(--ink2)}
+  .legend .sw{width:10px;height:10px;border-radius:50%}
+  .node-detail .nh{font-family:'Exo 2';font-size:17px;font-weight:700;color:var(--navy)}
+
+  .case{padding:16px 18px;margin-bottom:12px;cursor:pointer;transition:.15s}
+  .case:hover{box-shadow:0 14px 36px rgba(22,48,92,0.15)}
+  .case .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .case .ct{font-size:14px;font-weight:700;color:var(--ink)}
+  .case .meta{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .prio{font-size:9.5px;font-weight:700;letter-spacing:.06em;padding:4px 9px;border-radius:7px;text-transform:uppercase}
+  .step{display:flex;align-items:flex-start;gap:10px;font-size:12.5px;color:var(--ink2);margin:8px 0}
+  .step .n{width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;flex-shrink:0}
+  .step.done .n{background:var(--green)}
+  .ai-box{padding:14px 16px;border-radius:14px;background:rgba(37,99,235,0.07);border:1px solid rgba(37,99,235,0.15);margin-top:6px}
+  .ai-box .ttl{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+
+  /* modal popup */
+  #modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(22,33,56,0.35);backdrop-filter:blur(4px)}
+  #modal.on{display:flex}
+  .modal-card{max-width:560px;width:92%;max-height:82vh;overflow-y:auto;padding:26px 28px;animation:pop .2s ease}
+  @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal-card .mh{font-family:'Exo 2';font-size:19px;font-weight:700;color:var(--navy);margin:0 0 4px}
+  .modal-card .mx{position:absolute}
+
+  /* tooltip */
+  #tip{position:fixed;z-index:95;pointer-events:none;display:none;max-width:240px;padding:10px 13px;border-radius:12px;
+    background:rgba(22,33,56,0.95);color:#fff;font-size:11.5px;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,0.3)}
+  #tip .tt{font-weight:700;color:#9dc4ff;margin-bottom:3px}
+  #tip .tr{color:rgba(255,255,255,0.85)}
+
+  /* CHAT DRAWER with internal history */
+  #chat{position:fixed;top:0;right:-720px;width:700px;max-width:96vw;height:100vh;z-index:80;display:flex;
+    background:rgba(255,255,255,0.72);backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);border-left:1px solid rgba(255,255,255,0.8);
+    box-shadow:-16px 0 50px rgba(22,48,92,0.2);transition:right .3s cubic-bezier(.4,0,.2,1)}
+  #chat.on{right:0}
+  .chat-hist{width:180px;flex-shrink:0;border-right:1px solid rgba(22,48,92,0.08);display:flex;flex-direction:column;background:rgba(255,255,255,0.35)}
+  .chat-hist .hh{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:18px 16px 10px}
+  .chat-hist .hl{flex:1;overflow-y:auto;padding:0 10px}
+  .hist-item{padding:9px 11px;border-radius:11px;font-size:11.5px;color:var(--ink2);cursor:pointer;margin-bottom:4px;line-height:1.35}
+  .hist-item:hover{background:rgba(255,255,255,0.7)}
+  .newchat{margin:12px;padding:9px;border-radius:11px;border:none;background:var(--navy);color:#fff;font-size:12px;font-weight:600;cursor:pointer}
+  .chat-col{flex:1;display:flex;flex-direction:column;min-width:0}
+  .chat-head{display:flex;align-items:center;gap:11px;padding:16px 20px;border-bottom:1px solid rgba(22,48,92,0.08)}
+  .chat-head .logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;display:grid;place-items:center}
+  .chat-head .x{margin-left:auto;cursor:pointer;color:var(--muted);border:none;background:transparent}
+  .chat-body{flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:16px}
+  .cmsg.u{align-self:flex-end;background:var(--navy);color:#fff;padding:11px 15px;border-radius:15px 15px 4px 15px;font-size:13.5px;max-width:85%}
+  .cmsg.b{align-self:flex-start;width:100%}
+  .cmsg.b .who{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--saffron);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+  .cmsg.b .txt{font-size:13.5px;color:var(--ink);line-height:1.55}
+  .infocard{margin-top:10px;padding:14px;border-radius:14px;background:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.9);box-shadow:0 6px 18px rgba(22,48,92,0.08)}
+  .infocard .ic-h{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--navy);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+  .reason-btn{font-size:11px;font-weight:600;color:var(--blue);background:none;border:none;cursor:pointer;padding:6px 0 0;display:inline-flex;align-items:center;gap:5px}
+  .reason-body{display:none;margin-top:8px;padding:12px;border-radius:12px;background:rgba(22,48,92,0.05);font-size:11px}
+  .reason-body.on{display:block}
+  .reason-body .rk{font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:3px}
+  .reason-body .sql{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--navy);white-space:pre-wrap;word-break:break-word;line-height:1.5}
+  .chat-in{padding:14px 18px;border-top:1px solid rgba(22,48,92,0.08);display:flex;gap:10px;align-items:center}
+  .chat-in input{flex:1;border:none;background:rgba(255,255,255,0.85);border-radius:13px;padding:12px 15px;font-size:13.5px;outline:none;color:var(--ink)}
+  .chat-in .send{width:42px;height:42px;border-radius:12px;border:none;background:var(--navy);color:#fff;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
+  .doc-cite{font-size:10.5px;color:var(--teal);font-weight:600;margin-top:8px;display:flex;align-items:center;gap:6px}
+  .rag-pass{font-size:12px;color:var(--ink2);line-height:1.55;padding:10px 12px;border-left:3px solid var(--teal);background:rgba(14,148,136,0.06);border-radius:0 10px 10px 0}
+
+  .fab{position:fixed;right:26px;bottom:26px;width:60px;height:60px;border-radius:20px;border:none;cursor:pointer;z-index:70;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px rgba(22,48,92,0.4)}
+  .fab svg{width:26px;height:26px}.fab:hover{transform:translateY(-2px)}
+  @media(max-width:1100px){.shell{grid-template-columns:66px 1fr}.tiles,.insights,.grid3{grid-template-columns:repeat(2,1fr)}#netwrap{grid-template-columns:1fr}}
+
+  /* ── boot splash: KSP emblem first, then the dashboard is revealed ── */
+  #splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+    background:radial-gradient(70vw 70vh at 50% 38%, #f4f6fa, #dfe4ee 60%, #ccd4e2);transition:opacity .7s ease, visibility .7s}
+  #splash.gone{opacity:0;visibility:hidden}
+  #splash .sp-emb{height:190px;width:auto;filter:drop-shadow(0 14px 30px rgba(22,48,92,.28));
+    animation:embIn 1.05s cubic-bezier(.2,.8,.25,1) both}
+  @keyframes embIn{from{opacity:0;transform:scale(.82) translateY(16px)}to{opacity:1;transform:none}}
+  #splash .sp-t1{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);font-weight:700;animation:spFade .7s .35s both}
+  #splash .sp-t2{font-family:'Exo 2';font-size:52px;font-weight:800;color:var(--navy);letter-spacing:.12em;line-height:1.45;animation:spFade .7s .5s both}
+  #splash .sp-t2 .kn{color:var(--saffron)}
+  #splash .sp-t3{font-size:12.5px;color:var(--ink2);letter-spacing:.03em;animation:spFade .7s .68s both}
+  #splash .sp-bar{width:210px;height:3px;border-radius:3px;background:rgba(22,48,92,.13);overflow:hidden;animation:spFade .7s .8s both}
+  #splash .sp-bar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--navy),var(--saffron));animation:spLoad 1.5s .55s cubic-bezier(.5,0,.2,1) forwards}
+  @keyframes spFade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+  @keyframes spLoad{to{width:100%}}
+  body.booting{overflow:hidden}
+  body.booting header.top,body.booting .shell,body.booting .fab{opacity:0}
+  header.top,.shell,.fab{transition:opacity .5s ease .1s}
+</style>
+</head>
+<body class="booting">
+<div id="splash">
+  <img class="sp-emb" id="splash-emb" alt="Karnataka State Police"/>
+  <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px">
+    <div class="sp-t1">Karnataka State Police &middot; Government of Karnataka</div>
+    <div class="sp-t2 exo">DRISHTI <span class="kn">ದೃಷ್ಟಿ</span></div>
+    <div class="sp-t3">Crime Intelligence &amp; Investigation Support Platform</div>
+    <div class="sp-bar"><i></i></div>
+  </div>
+</div>
+<header class="top">
+  <div class="brand"><img class="emblem" id="emblem" alt="KSP"/>
+    <div><div class="t1">Karnataka State Police · SCRB</div><div class="t2 exo">DRISHTI <span class="kn">ದೃಷ್ಟಿ</span></div></div></div>
+  <nav class="topnav" id="topnav">
+    <button class="navbtn active" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Dashboard</button>
+    <button class="navbtn" data-view="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>Analytics</button>
+    <button class="navbtn" data-view="network"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 7l4 9m2 0 4-9"/></svg>Network</button>
+    <button class="navbtn" data-view="investigator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Investigator</button>
+  </nav>
+  <div class="top-right">
+    <div class="secure"><span class="d"></span>SECURE · AUDIT ON</div>
+    <div class="role-sel" id="roleSel"><span class="av" id="roleAv">AN</span><span id="roleName">Analyst</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+    <div class="role-menu card" id="roleMenu"></div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="side card" id="sidebar"><div class="side-h" id="side-title">Command Center</div><div id="side-items"></div></aside>
+  <main>
+    <section class="view on" id="view-home"></section>
+    <section class="view" id="view-analytics"></section>
+    <section class="view" id="view-network"></section>
+    <section class="view" id="view-investigator"></section>
+  </main>
+</div>
+
+<div id="chat">
+  <div class="chat-hist"><div class="hh">History</div><div class="hl" id="chl"></div><button class="newchat" id="newchat">+ New chat</button></div>
+  <div class="chat-col">
+    <div class="chat-head"><div class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <div><div style="font-family:'Exo 2';font-weight:700;font-size:15px;color:var(--navy)">Drishti AI</div><div style="font-size:10.5px;color:var(--muted)">evidence-gated · English + Kannada</div></div>
+      <button class="x" id="chatX"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="chat-body" id="cbody"></div>
+    <div class="chat-in"><input id="cin" placeholder="Ask anything, or speak in Kannada"/>
+      <button class="send" id="csend"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></div>
+  </div>
+</div>
+
+<button class="fab" id="fab" title="Ask Drishti AI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+<div id="modal"><div class="modal-card card" id="modal-card"></div></div>
+<div id="tip"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

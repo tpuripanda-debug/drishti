@@ -1,0 +1,19 @@
+data/
+.venv/
+node_modules/
+__pycache__/
+.next/
+*.db
+*.db.bak
+.env
+appsail/data/
+appsail/app/__pycache__/
+
+# build artifacts + capture intermediates (Jul 23)
+frontend/out/
+capture/segs/
+capture/styles.css
+capture/play.html
+capture/drishti-demo.mp4
+capture/sentinel-ref.html
+capture/fetchtest.html

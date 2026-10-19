@@ -1,0 +1,10 @@
+{
+  "command": "python3 -u run.py",
+  "build_path": "./",
+  "stack": "python_3_9",
+  "env_variables": {
+    "DRISHTI_DB": "data/drishti-seed-v1.db"
+  },
+  "memory": 512,
+  "scripts": {}
+}

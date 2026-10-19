@@ -1,0 +1,18 @@
+{
+  "appsail": [
+    {
+      "source": "appsail",
+      "name": "drishti-api"
+    }
+  ],
+  "client": {
+    "source": "client"
+  },
+  "functions": {
+    "targets": [
+      "earlywarning"
+    ],
+    "ignore": [],
+    "source": "functions"
+  }
+}
